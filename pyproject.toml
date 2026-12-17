@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "statutory-interest"
+version = "0.1.1"
+description = "Statutory late-payment interest and fixed compensation for UK/EU/DE B2B invoices, with a line-by-line audit trail"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Zoro" }]
+keywords = [
+    "late-payment",
+    "statutory-interest",
+    "invoicing",
+    "accounts-receivable",
+    "uk",
+    "eu",
+    "germany",
+    "bgb",
+    "directive-2011-7-eu",
+    "decimal",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Legal Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Accounting",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["hypothesis>=6.100"]
+
+[project.urls]
+Homepage = "https://github.com/zoroabc2601-pixel/statutory-interest"
+Repository = "https://github.com/zoroabc2601-pixel/statutory-interest"
+Issues = "https://github.com/zoroabc2601-pixel/statutory-interest/issues"
+Changelog = "https://github.com/zoroabc2601-pixel/statutory-interest/blob/main/CHANGELOG.md"
+
+[project.scripts]
+statutory-interest = "statutory_interest.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+statutory_interest = ["py.typed"]

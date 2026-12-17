@@ -1,0 +1,1964 @@
+{
+  "description": "Conformance vectors for statutory-interest. Expected values hand-derived from the cited statutes (segment rates/dates chosen manually; arithmetic cross-checked by an independent generator). Money and rates are strings to preserve Decimal exactness.",
+  "vectors": [
+    {
+      "id": "govuk-example-gov-rounding",
+      "source": "gov.uk late commercial payments worked example: 1000 x 0.085 = 85/yr, 85/365 = 0.23/day, 50 days = 11.50",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "1000.00",
+        "due_date": "2026-01-01",
+        "end_date": "2026-02-20",
+        "contractual_rate": "0.085",
+        "rounding": "gov_uk",
+        "include_fixed_compensation": false
+      },
+      "expected": {
+        "interest": "11.50",
+        "fixed_compensation": "0.00",
+        "total_due": "1011.50",
+        "principal_outstanding": "1000.00",
+        "interest_outstanding": "11.50",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          50
+        ],
+        "segment_rates": [
+          "0.085"
+        ]
+      }
+    },
+    {
+      "id": "govuk-example-exact-rounding",
+      "source": "Same facts as gov.uk example under exact rounding: 1000*0.085*50/365 = 11.64",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "1000.00",
+        "due_date": "2026-01-01",
+        "end_date": "2026-02-20",
+        "contractual_rate": "0.085",
+        "rounding": "exact",
+        "include_fixed_compensation": false
+      },
+      "expected": {
+        "interest": "11.64",
+        "fixed_compensation": "0.00",
+        "total_due": "1011.64",
+        "principal_outstanding": "1000.00",
+        "interest_outstanding": "11.64",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          50
+        ],
+        "segment_rates": [
+          "0.085"
+        ]
+      }
+    },
+    {
+      "id": "uk-2026-gov-default",
+      "source": "BoE 3.75% on 31 Dec 2025 +8pp = 11.75% (SI 2002/1675 art.4); daily 3.22 x 75 days; s.5A band 100",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "10000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-05-15"
+      },
+      "expected": {
+        "interest": "241.50",
+        "fixed_compensation": "100.00",
+        "total_due": "10341.50",
+        "principal_outstanding": "10000.00",
+        "interest_outstanding": "241.50",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          75
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-2026-exact",
+      "source": "Same facts, exact rounding: 1175*75/365 = 241.44",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "10000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-05-15",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "241.44",
+        "fixed_compensation": "100.00",
+        "total_due": "10341.44",
+        "principal_outstanding": "10000.00",
+        "interest_outstanding": "241.44",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          75
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-zero-days",
+      "source": "Paid on due date: interest never runs, s.5A sum not triggered",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "5000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-01"
+      },
+      "expected": {
+        "interest": "0.00",
+        "fixed_compensation": "0.00",
+        "total_due": "5000.00",
+        "principal_outstanding": "5000.00",
+        "interest_outstanding": "0.00",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [],
+        "segment_rates": []
+      }
+    },
+    {
+      "id": "uk-paid-in-full-on-due-date",
+      "source": "Full payment on due date, calculation 30 days later: no interest, no fixed sum",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "5000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-31",
+        "payments": [
+          {
+            "date": "2026-03-01",
+            "amount": "5000.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "0.00",
+        "fixed_compensation": "0.00",
+        "total_due": "0.00",
+        "principal_outstanding": "0.00",
+        "interest_outstanding": "0.00",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [],
+        "segment_rates": []
+      }
+    },
+    {
+      "id": "uk-one-day-late",
+      "source": "One accrual day at 11.75% on 36500 = 11.75 exact; band 100",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "36500.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-02",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "11.75",
+        "fixed_compensation": "100.00",
+        "total_due": "36611.75",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "11.75",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          1
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-ref-jun30-start",
+      "source": "Interest starts 2023-06-30: ref 31 Dec 2022 BoE 3.50% -> 11.50%; 36500*11.5%*10/365 = 115.00",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "36500.00",
+        "due_date": "2023-06-29",
+        "end_date": "2023-07-09",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "115.00",
+        "fixed_compensation": "100.00",
+        "total_due": "36715.00",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "115.00",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          10
+        ],
+        "segment_rates": [
+          "0.115"
+        ]
+      }
+    },
+    {
+      "id": "uk-ref-jul01-start",
+      "source": "Interest starts 2023-07-01: ref 30 Jun 2023 BoE 5.00% -> 13.00%; = 130.00",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "36500.00",
+        "due_date": "2023-06-30",
+        "end_date": "2023-07-10",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "130.00",
+        "fixed_compensation": "100.00",
+        "total_due": "36730.00",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "130.00",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          10
+        ],
+        "segment_rates": [
+          "0.13"
+        ]
+      }
+    },
+    {
+      "id": "uk-ref-dec31-start",
+      "source": "Interest starts 2025-12-31: ref 30 Jun 2025 BoE 4.25% -> 12.25%; 10 days = 122.50",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "36500.00",
+        "due_date": "2025-12-30",
+        "end_date": "2026-01-09",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "122.50",
+        "fixed_compensation": "100.00",
+        "total_due": "36722.50",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "122.50",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          10
+        ],
+        "segment_rates": [
+          "0.1225"
+        ]
+      }
+    },
+    {
+      "id": "uk-ref-jan01-start",
+      "source": "Interest starts 2026-01-01: ref 31 Dec 2025 BoE 3.75% -> 11.75%; 10 days = 117.50",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "36500.00",
+        "due_date": "2025-12-31",
+        "end_date": "2026-01-10",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "117.50",
+        "fixed_compensation": "100.00",
+        "total_due": "36717.50",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "117.50",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          10
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-rate-fixed-across-boe-rise",
+      "source": "BoE rose to 4.00% on 2026-11-05 mid-accrual; UK rate stays at 30-Jun reference 11.75% (SI 2002/1675 art.4); 61 days = 716.75",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "36500.00",
+        "due_date": "2026-10-01",
+        "end_date": "2026-12-01",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "716.75",
+        "fixed_compensation": "100.00",
+        "total_due": "37316.75",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "716.75",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          61
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-long-fixed-2022",
+      "source": "Interest starts 2022-01-16: ref 31 Dec 2021 BoE 0.25% -> 8.25% for a full 365 days = 3011.25",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "36500.00",
+        "due_date": "2022-01-15",
+        "end_date": "2023-01-15",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "3011.25",
+        "fixed_compensation": "100.00",
+        "total_due": "39611.25",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "3011.25",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          365
+        ],
+        "segment_rates": [
+          "0.0825"
+        ]
+      }
+    },
+    {
+      "id": "uk-2019-low-rate",
+      "source": "Ref 31 Dec 2018 BoE 0.75% -> 8.75%; 30 days on 36500 = 262.50",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "36500.00",
+        "due_date": "2019-05-01",
+        "end_date": "2019-05-31",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "262.50",
+        "fixed_compensation": "100.00",
+        "total_due": "36862.50",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "262.50",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.0875"
+        ]
+      }
+    },
+    {
+      "id": "uk-ref-2024-dec31",
+      "source": "Interest starts 2025-01-01: ref 31 Dec 2024 BoE 4.75% -> 12.75%; 10 days = 127.50",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "36500.00",
+        "due_date": "2024-12-31",
+        "end_date": "2025-01-10",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "127.50",
+        "fixed_compensation": "100.00",
+        "total_due": "36727.50",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "127.50",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          10
+        ],
+        "segment_rates": [
+          "0.1275"
+        ]
+      }
+    },
+    {
+      "id": "uk-leap-act365",
+      "source": "Leap Feb 2024, act/365 fixed: ref 31 Dec 2023 BoE 5.25% -> 13.25%; 29 days on 36500 = 384.25",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "36500.00",
+        "due_date": "2024-02-01",
+        "end_date": "2024-03-01",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "384.25",
+        "fixed_compensation": "100.00",
+        "total_due": "36984.25",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "384.25",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          29
+        ],
+        "segment_rates": [
+          "0.1325"
+        ]
+      }
+    },
+    {
+      "id": "uk-leap-actact-override",
+      "source": "Same facts with act/act override: denominator 366 -> 383.20",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "36500.00",
+        "due_date": "2024-02-01",
+        "end_date": "2024-03-01",
+        "rounding": "exact",
+        "day_count": "act/act"
+      },
+      "expected": {
+        "interest": "383.20",
+        "fixed_compensation": "100.00",
+        "total_due": "36983.20",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "383.20",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          29
+        ],
+        "segment_rates": [
+          "0.1325"
+        ]
+      }
+    },
+    {
+      "id": "uk-feb29-due-date",
+      "source": "Due 2024-02-29 (leap day), 1 accrual day at 13.25% on 36500 = 13.25",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "36500.00",
+        "due_date": "2024-02-29",
+        "end_date": "2024-03-01",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "13.25",
+        "fixed_compensation": "100.00",
+        "total_due": "36613.25",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "13.25",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          1
+        ],
+        "segment_rates": [
+          "0.1325"
+        ]
+      }
+    },
+    {
+      "id": "uk-band-999-99",
+      "source": "s.5A(2) band edge: debt 999.99 -> fixed sum 40.00; 1 day at 11.75% exact",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "999.99",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-02",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "0.32",
+        "fixed_compensation": "40.00",
+        "total_due": "1040.31",
+        "principal_outstanding": "999.99",
+        "interest_outstanding": "0.32",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          1
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-band-1000",
+      "source": "s.5A(2) band edge: debt 1000.00 -> fixed sum 70.00; 1 day at 11.75% exact",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "1000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-02",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "0.32",
+        "fixed_compensation": "70.00",
+        "total_due": "1070.32",
+        "principal_outstanding": "1000.00",
+        "interest_outstanding": "0.32",
+        "compensation_outstanding": "70.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          1
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-band-9999-99",
+      "source": "s.5A(2) band edge: debt 9999.99 -> fixed sum 70.00; 1 day at 11.75% exact",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "9999.99",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-02",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "3.22",
+        "fixed_compensation": "70.00",
+        "total_due": "10073.21",
+        "principal_outstanding": "9999.99",
+        "interest_outstanding": "3.22",
+        "compensation_outstanding": "70.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          1
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-band-10000",
+      "source": "s.5A(2) band edge: debt 10000.00 -> fixed sum 100.00; 1 day at 11.75% exact",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "10000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-02",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "3.22",
+        "fixed_compensation": "100.00",
+        "total_due": "10103.22",
+        "principal_outstanding": "10000.00",
+        "interest_outstanding": "3.22",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          1
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-band-tiny",
+      "source": "s.5A(2) band edge: debt 0.01 -> fixed sum 40.00; 1 day at 11.75% exact",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "0.01",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-02",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "0.00",
+        "fixed_compensation": "40.00",
+        "total_due": "40.01",
+        "principal_outstanding": "0.01",
+        "interest_outstanding": "0.00",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          1
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-gov-daily-rounds-to-zero",
+      "source": "gov.uk method: daily 10*11.75%/365 = 0.0032 -> 0.00, so 30 days = 0.00; fixed sum 40 still applies",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "10.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-31"
+      },
+      "expected": {
+        "interest": "0.00",
+        "fixed_compensation": "40.00",
+        "total_due": "50.00",
+        "principal_outstanding": "10.00",
+        "interest_outstanding": "0.00",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-exact-tiny",
+      "source": "Same facts exact: 10*0.1175*30/365 = 0.10",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "10.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-31",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "0.10",
+        "fixed_compensation": "40.00",
+        "total_due": "50.10",
+        "principal_outstanding": "10.00",
+        "interest_outstanding": "0.10",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-gov-vs-exact-mid",
+      "source": "5000 for 30 days 2026: gov daily 1.61 x30 = 48.30 (exact would be 48.29)",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "5000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-31"
+      },
+      "expected": {
+        "interest": "48.30",
+        "fixed_compensation": "70.00",
+        "total_due": "5118.30",
+        "principal_outstanding": "5000.00",
+        "interest_outstanding": "48.30",
+        "compensation_outstanding": "70.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-exact-mid",
+      "source": "5000 for 30 days 2026 exact: 587.50*30/365 = 48.29",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "5000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-31",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "48.29",
+        "fixed_compensation": "70.00",
+        "total_due": "5118.29",
+        "principal_outstanding": "5000.00",
+        "interest_outstanding": "48.29",
+        "compensation_outstanding": "70.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-partpay-interest-first-exact",
+      "source": "Hand-worked: seg1 31d = 99.79; 4000 pays interest 99.79 + comp 100 + principal 3800.21; seg2 44d on 6199.79 = 87.82",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "10000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-05-15",
+        "rounding": "exact",
+        "payments": [
+          {
+            "date": "2026-04-01",
+            "amount": "4000.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "187.61",
+        "fixed_compensation": "100.00",
+        "total_due": "6287.61",
+        "principal_outstanding": "6199.79",
+        "interest_outstanding": "87.82",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          31,
+          44
+        ],
+        "segment_rates": [
+          "0.1175",
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-partpay-principal-first",
+      "source": "Same facts principal-first: seg2 on 6000 = 84.99; interest+comp remain outstanding",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "10000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-05-15",
+        "rounding": "exact",
+        "allocation": "principal_first",
+        "payments": [
+          {
+            "date": "2026-04-01",
+            "amount": "4000.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "184.78",
+        "fixed_compensation": "100.00",
+        "total_due": "6284.78",
+        "principal_outstanding": "6000.00",
+        "interest_outstanding": "184.78",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          31,
+          44
+        ],
+        "segment_rates": [
+          "0.1175",
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-partpay-gov",
+      "source": "Part-payment under gov.uk rounding: daily 3.22x31 = 99.82; principal after 6199.82; daily 2.00x44 = 88.00",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "10000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-05-15",
+        "payments": [
+          {
+            "date": "2026-04-01",
+            "amount": "4000.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "187.82",
+        "fixed_compensation": "100.00",
+        "total_due": "6287.82",
+        "principal_outstanding": "6199.82",
+        "interest_outstanding": "88.00",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          31,
+          44
+        ],
+        "segment_rates": [
+          "0.1175",
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-partpay-before-due",
+      "source": "4000 paid before due date reduces principal to 6000 before interest runs; s.5A band on original 10000 debt = 100; 30d = 57.95",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "10000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-31",
+        "rounding": "exact",
+        "payments": [
+          {
+            "date": "2026-02-15",
+            "amount": "4000.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "57.95",
+        "fixed_compensation": "100.00",
+        "total_due": "6157.95",
+        "principal_outstanding": "6000.00",
+        "interest_outstanding": "57.95",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-partpay-on-interest-start",
+      "source": "Payment on first accrual day: 1 day interest 13.00 at 13% (ref 30 Jun 2023) + comp 100 crystallize, then 36500 allocated interest-first leaves 113.00 principal",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "36500.00",
+        "due_date": "2023-06-30",
+        "end_date": "2023-07-01",
+        "rounding": "exact",
+        "payments": [
+          {
+            "date": "2023-07-01",
+            "amount": "36500.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "13.00",
+        "fixed_compensation": "100.00",
+        "total_due": "113.00",
+        "principal_outstanding": "113.00",
+        "interest_outstanding": "0.00",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          1
+        ],
+        "segment_rates": [
+          "0.13"
+        ]
+      }
+    },
+    {
+      "id": "uk-overpayment",
+      "source": "2000 against 1000 debt after 10 days: interest 3.22 + comp 70 + principal 1000, overpayment 926.78",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "1000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-11",
+        "rounding": "exact",
+        "payments": [
+          {
+            "date": "2026-03-11",
+            "amount": "2000.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "3.22",
+        "fixed_compensation": "70.00",
+        "total_due": "0.00",
+        "principal_outstanding": "0.00",
+        "interest_outstanding": "0.00",
+        "compensation_outstanding": "0.00",
+        "overpayment": "926.78",
+        "segment_days": [
+          10
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-two-partpays",
+      "source": "Two part-payments split accrual into three segments at fixed 11.75%",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "20000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-06-01",
+        "rounding": "exact",
+        "payments": [
+          {
+            "date": "2026-04-01",
+            "amount": "5000.00"
+          },
+          {
+            "date": "2026-05-01",
+            "amount": "5000.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "451.61",
+        "fixed_compensation": "100.00",
+        "total_due": "10551.61",
+        "principal_outstanding": "10447.35",
+        "interest_outstanding": "104.26",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          31,
+          30,
+          31
+        ],
+        "segment_rates": [
+          "0.1175",
+          "0.1175",
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-same-day-two-payments",
+      "source": "Two payments same day allocated sequentially after that day's accrual",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "10000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-04-01",
+        "rounding": "exact",
+        "payments": [
+          {
+            "date": "2026-03-16",
+            "amount": "100.00"
+          },
+          {
+            "date": "2026-03-16",
+            "amount": "200.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "99.02",
+        "fixed_compensation": "100.00",
+        "total_due": "9899.02",
+        "principal_outstanding": "9848.29",
+        "interest_outstanding": "50.73",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          15,
+          16
+        ],
+        "segment_rates": [
+          "0.1175",
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-settled-then-overpay",
+      "source": "Debt settled mid-period; later payment is pure overpayment, no further accrual",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "1000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-05-01",
+        "rounding": "exact",
+        "payments": [
+          {
+            "date": "2026-03-11",
+            "amount": "1073.22"
+          },
+          {
+            "date": "2026-04-01",
+            "amount": "50.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "3.22",
+        "fixed_compensation": "70.00",
+        "total_due": "0.00",
+        "principal_outstanding": "0.00",
+        "interest_outstanding": "0.00",
+        "compensation_outstanding": "0.00",
+        "overpayment": "50.00",
+        "segment_days": [
+          10
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-cents-principal",
+      "source": "Principal with cents 1234.56, 45 days at 11.75% exact",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "1234.56",
+        "due_date": "2026-03-01",
+        "end_date": "2026-04-15",
+        "rounding": "exact"
+      },
+      "expected": {
+        "interest": "17.88",
+        "fixed_compensation": "70.00",
+        "total_due": "1322.44",
+        "principal_outstanding": "1234.56",
+        "interest_outstanding": "17.88",
+        "compensation_outstanding": "70.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          45
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-large-principal",
+      "source": "1,000,000 for 90 days at 11.75% gov rounding: daily 321.92 x 90",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "1000000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-05-30"
+      },
+      "expected": {
+        "interest": "28972.80",
+        "fixed_compensation": "100.00",
+        "total_due": "1029072.80",
+        "principal_outstanding": "1000000.00",
+        "interest_outstanding": "28972.80",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          90
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-no-compensation-flag",
+      "source": "include_fixed_compensation=False: interest only",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "10000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-05-15",
+        "rounding": "exact",
+        "include_fixed_compensation": false
+      },
+      "expected": {
+        "interest": "241.44",
+        "fixed_compensation": "0.00",
+        "total_due": "10241.44",
+        "principal_outstanding": "10000.00",
+        "interest_outstanding": "241.44",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          75
+        ],
+        "segment_rates": [
+          "0.1175"
+        ]
+      }
+    },
+    {
+      "id": "uk-end-before-due",
+      "source": "Calculation date before due date with an early part-payment: no interest, no fixed sum",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "5000.00",
+        "due_date": "2026-05-01",
+        "end_date": "2026-04-01",
+        "payments": [
+          {
+            "date": "2026-03-01",
+            "amount": "1000.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "0.00",
+        "fixed_compensation": "0.00",
+        "total_due": "4000.00",
+        "principal_outstanding": "4000.00",
+        "interest_outstanding": "0.00",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [],
+        "segment_rates": []
+      }
+    },
+    {
+      "id": "eu-semester-split-2023",
+      "source": "Art.3(2): H1 ref ECB 2.50% (in force 1 Jan 2023) -> 10.50% for 5d = 52.50; H2 ref 4.00% (1 Jul 2023) -> 12% for 5d = 60.00; art.6 comp 40",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "36500.00",
+        "due_date": "2023-06-25",
+        "end_date": "2023-07-05"
+      },
+      "expected": {
+        "interest": "112.50",
+        "fixed_compensation": "40.00",
+        "total_due": "36652.50",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "112.50",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          5,
+          5
+        ],
+        "segment_rates": [
+          "0.105",
+          "0.12"
+        ]
+      }
+    },
+    {
+      "id": "eu-year-boundary-2023-24",
+      "source": "H2 2023 ref 4.00% -> 12% 11d = 132.00; H1 2024 ref 4.50% (1 Jan 2024) -> 12.5% 10d = 125.00",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "36500.00",
+        "due_date": "2023-12-20",
+        "end_date": "2024-01-10"
+      },
+      "expected": {
+        "interest": "257.00",
+        "fixed_compensation": "40.00",
+        "total_due": "36797.00",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "257.00",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          11,
+          10
+        ],
+        "segment_rates": [
+          "0.12",
+          "0.125"
+        ]
+      }
+    },
+    {
+      "id": "eu-2022-h2-zero-ref",
+      "source": "Ref in force 1 Jul 2022 was ECB 0.00% -> 8.00% all semester despite 27 Jul rise; 30d = 240.00",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "36500.00",
+        "due_date": "2022-08-01",
+        "end_date": "2022-08-31"
+      },
+      "expected": {
+        "interest": "240.00",
+        "fixed_compensation": "40.00",
+        "total_due": "36780.00",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "240.00",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.08"
+        ]
+      }
+    },
+    {
+      "id": "eu-2023-h1",
+      "source": "Ref 1 Jan 2023 ECB 2.50% -> 10.50%; 30d = 315.00",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "36500.00",
+        "due_date": "2023-02-01",
+        "end_date": "2023-03-03"
+      },
+      "expected": {
+        "interest": "315.00",
+        "fixed_compensation": "40.00",
+        "total_due": "36855.00",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "315.00",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.105"
+        ]
+      }
+    },
+    {
+      "id": "eu-2024-h2",
+      "source": "Ref 1 Jul 2024 ECB 4.25% -> 12.25%; 30d = 367.50 (18 Sep cut does not change semester rate)",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "36500.00",
+        "due_date": "2024-09-01",
+        "end_date": "2024-10-01"
+      },
+      "expected": {
+        "interest": "367.50",
+        "fixed_compensation": "40.00",
+        "total_due": "36907.50",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "367.50",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.1225"
+        ]
+      }
+    },
+    {
+      "id": "eu-2026-h2",
+      "source": "Ref 1 Jul 2026 ECB 2.40% (from 17 Jun 2026) -> 10.40%; 10d = 104.00",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "36500.00",
+        "due_date": "2026-08-01",
+        "end_date": "2026-08-11"
+      },
+      "expected": {
+        "interest": "104.00",
+        "fixed_compensation": "40.00",
+        "total_due": "36644.00",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "104.00",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          10
+        ],
+        "segment_rates": [
+          "0.104"
+        ]
+      }
+    },
+    {
+      "id": "eu-2026-semester-split",
+      "source": "H1 2026 ref 2.15% -> 10.15% 10d = 101.50; H2 ref 2.40% -> 10.40% 10d = 104.00",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "36500.00",
+        "due_date": "2026-06-20",
+        "end_date": "2026-07-10"
+      },
+      "expected": {
+        "interest": "205.50",
+        "fixed_compensation": "40.00",
+        "total_due": "36745.50",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "205.50",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          10,
+          10
+        ],
+        "segment_rates": [
+          "0.1015",
+          "0.104"
+        ]
+      }
+    },
+    {
+      "id": "eu-2019-zero-ref",
+      "source": "ECB 0.00% era: 8.00%; 30d = 240.00",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "36500.00",
+        "due_date": "2019-05-01",
+        "end_date": "2019-05-31"
+      },
+      "expected": {
+        "interest": "240.00",
+        "fixed_compensation": "40.00",
+        "total_due": "36780.00",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "240.00",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.08"
+        ]
+      }
+    },
+    {
+      "id": "eu-partpay-mid-semester",
+      "source": "Part-payment inside one semester at 10.40%",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "10000.00",
+        "due_date": "2026-08-01",
+        "end_date": "2026-09-30",
+        "payments": [
+          {
+            "date": "2026-08-31",
+            "amount": "4000.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "137.84",
+        "fixed_compensation": "40.00",
+        "total_due": "6177.84",
+        "principal_outstanding": "6125.48",
+        "interest_outstanding": "52.36",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30,
+          30
+        ],
+        "segment_rates": [
+          "0.104",
+          "0.104"
+        ]
+      }
+    },
+    {
+      "id": "eu-partpay-across-semester",
+      "source": "Part-payment before semester boundary; second segment at new semester rate on reduced principal",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "20000.00",
+        "due_date": "2023-06-01",
+        "end_date": "2023-08-01",
+        "payments": [
+          {
+            "date": "2023-06-20",
+            "amount": "10000.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "245.30",
+        "fixed_compensation": "40.00",
+        "total_due": "10285.30",
+        "principal_outstanding": "10149.32",
+        "interest_outstanding": "135.98",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          19,
+          10,
+          32
+        ],
+        "segment_rates": [
+          "0.105",
+          "0.105",
+          "0.12"
+        ]
+      }
+    },
+    {
+      "id": "eu-gov-rounding-override",
+      "source": "gov_uk rounding applied to EU pack: daily 2.85 x 30",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "10000.00",
+        "due_date": "2026-08-01",
+        "end_date": "2026-08-31",
+        "rounding": "gov_uk"
+      },
+      "expected": {
+        "interest": "85.50",
+        "fixed_compensation": "40.00",
+        "total_due": "10125.50",
+        "principal_outstanding": "10000.00",
+        "interest_outstanding": "85.50",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.104"
+        ]
+      }
+    },
+    {
+      "id": "eu-zero-days",
+      "source": "Paid on due date: no interest, no art.6 sum",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "8000.00",
+        "due_date": "2026-08-01",
+        "end_date": "2026-08-01"
+      },
+      "expected": {
+        "interest": "0.00",
+        "fixed_compensation": "0.00",
+        "total_due": "8000.00",
+        "principal_outstanding": "8000.00",
+        "interest_outstanding": "0.00",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [],
+        "segment_rates": []
+      }
+    },
+    {
+      "id": "eu-leap-act365",
+      "source": "Leap Feb 2024 act/365: H1 ref 4.50% -> 12.5%; 29d on 36500 = 362.50",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "36500.00",
+        "due_date": "2024-02-01",
+        "end_date": "2024-03-01"
+      },
+      "expected": {
+        "interest": "362.50",
+        "fixed_compensation": "40.00",
+        "total_due": "36902.50",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "362.50",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          29
+        ],
+        "segment_rates": [
+          "0.125"
+        ]
+      }
+    },
+    {
+      "id": "de-external-anchor-96d",
+      "source": "Cross-checked against independent DE calculator: 19d at 10.27% = 53.46 + 77d at 10.52% = 221.93, total 275.39 + 40 Pauschale",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "10000.00",
+        "due_date": "2026-06-11",
+        "end_date": "2026-09-15"
+      },
+      "expected": {
+        "interest": "275.39",
+        "fixed_compensation": "40.00",
+        "total_due": "10315.39",
+        "principal_outstanding": "10000.00",
+        "interest_outstanding": "275.39",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          19,
+          77
+        ],
+        "segment_rates": [
+          "0.1027",
+          "0.1052"
+        ]
+      }
+    },
+    {
+      "id": "de-32d-july-2026",
+      "source": "1000 x 10.52% x 32/365 = 9.22 (Basiszinssatz 1.52% + 9pp, \u00a7288(2))",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "1000.00",
+        "due_date": "2026-06-30",
+        "end_date": "2026-08-01"
+      },
+      "expected": {
+        "interest": "9.22",
+        "fixed_compensation": "40.00",
+        "total_due": "1049.22",
+        "principal_outstanding": "1000.00",
+        "interest_outstanding": "9.22",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          32
+        ],
+        "segment_rates": [
+          "0.1052"
+        ]
+      }
+    },
+    {
+      "id": "de-negative-basis-2022",
+      "source": "Basiszinssatz -0.88% + 9pp = 8.12%; 30d on 36500 = 243.60",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "36500.00",
+        "due_date": "2022-03-01",
+        "end_date": "2022-03-31"
+      },
+      "expected": {
+        "interest": "243.60",
+        "fixed_compensation": "40.00",
+        "total_due": "36783.60",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "243.60",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.0812"
+        ]
+      }
+    },
+    {
+      "id": "de-2023-jump",
+      "source": "16d at 8.12% = 129.92 + 46d at 10.62% (1.62+9) = 488.52; total 618.44",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "36500.00",
+        "due_date": "2022-12-15",
+        "end_date": "2023-02-15"
+      },
+      "expected": {
+        "interest": "618.44",
+        "fixed_compensation": "40.00",
+        "total_due": "37158.44",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "618.44",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          16,
+          46
+        ],
+        "segment_rates": [
+          "0.0812",
+          "0.1062"
+        ]
+      }
+    },
+    {
+      "id": "de-leap-actact",
+      "source": "act/act leap: 36600 x 12.62% x 29/366 = 365.98 (Basis 3.62+9)",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "36600.00",
+        "due_date": "2024-02-01",
+        "end_date": "2024-03-01"
+      },
+      "expected": {
+        "interest": "365.98",
+        "fixed_compensation": "40.00",
+        "total_due": "37005.98",
+        "principal_outstanding": "36600.00",
+        "interest_outstanding": "365.98",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          29
+        ],
+        "segment_rates": [
+          "0.1262"
+        ]
+      }
+    },
+    {
+      "id": "de-2024-h2-leap",
+      "source": "Basis 3.37+9 = 12.37%; 36600 x 12.37% x 30/366 = 371.10",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "36600.00",
+        "due_date": "2024-09-01",
+        "end_date": "2024-10-01"
+      },
+      "expected": {
+        "interest": "371.10",
+        "fixed_compensation": "40.00",
+        "total_due": "37011.10",
+        "principal_outstanding": "36600.00",
+        "interest_outstanding": "371.10",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.1237"
+        ]
+      }
+    },
+    {
+      "id": "de-2025-semester-split",
+      "source": "29d at 11.27% (2.27+9) = 326.83 + 32d at 10.27% (1.27+9) = 328.64",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "36500.00",
+        "due_date": "2025-06-01",
+        "end_date": "2025-08-01"
+      },
+      "expected": {
+        "interest": "655.47",
+        "fixed_compensation": "40.00",
+        "total_due": "37195.47",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "655.47",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          29,
+          32
+        ],
+        "segment_rates": [
+          "0.1127",
+          "0.1027"
+        ]
+      }
+    },
+    {
+      "id": "de-costs-first-367",
+      "source": "\u00a7367(1) order: 100 pays Pauschale 40 then interest 60 of 87.22; seg2 28d = 78.78; interest outstanding 106.00",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "10000.00",
+        "due_date": "2026-01-01",
+        "end_date": "2026-03-01",
+        "payments": [
+          {
+            "date": "2026-02-01",
+            "amount": "100.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "166.00",
+        "fixed_compensation": "40.00",
+        "total_due": "10106.00",
+        "principal_outstanding": "10000.00",
+        "interest_outstanding": "106.00",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          31,
+          28
+        ],
+        "segment_rates": [
+          "0.1027",
+          "0.1027"
+        ]
+      }
+    },
+    {
+      "id": "de-interest-first-override",
+      "source": "Same facts interest-first: interest cleared, Pauschale 27.22 remains; same total due, different split",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "10000.00",
+        "due_date": "2026-01-01",
+        "end_date": "2026-03-01",
+        "allocation": "interest_first",
+        "payments": [
+          {
+            "date": "2026-02-01",
+            "amount": "100.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "166.00",
+        "fixed_compensation": "40.00",
+        "total_due": "10106.00",
+        "principal_outstanding": "10000.00",
+        "interest_outstanding": "78.78",
+        "compensation_outstanding": "27.22",
+        "overpayment": "0.00",
+        "segment_days": [
+          31,
+          28
+        ],
+        "segment_rates": [
+          "0.1027",
+          "0.1027"
+        ]
+      }
+    },
+    {
+      "id": "de-partpay-on-boundary",
+      "source": "Payment on 1 Jul boundary: 15d at 10.27% = 42.21, then 1 Jul itself at new 10.52% = 2.88; 5000 costs-first leaves principal 5085.09; 30d at 10.52% = 43.97",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "10000.00",
+        "due_date": "2026-06-15",
+        "end_date": "2026-07-31",
+        "payments": [
+          {
+            "date": "2026-07-01",
+            "amount": "5000.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "89.06",
+        "fixed_compensation": "40.00",
+        "total_due": "5129.06",
+        "principal_outstanding": "5085.09",
+        "interest_outstanding": "43.97",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          15,
+          1,
+          30
+        ],
+        "segment_rates": [
+          "0.1027",
+          "0.1052",
+          "0.1052"
+        ]
+      }
+    },
+    {
+      "id": "de-partpay-on-jan1",
+      "source": "Payment on 1 Jan: segment splits at payment and at Basiszinssatz change",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "10000.00",
+        "due_date": "2023-12-15",
+        "end_date": "2024-01-31",
+        "payments": [
+          {
+            "date": "2024-01-01",
+            "amount": "3000.00"
+          }
+        ]
+      },
+      "expected": {
+        "interest": "129.99",
+        "fixed_compensation": "40.00",
+        "total_due": "7169.99",
+        "principal_outstanding": "7096.58",
+        "interest_outstanding": "73.41",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          16,
+          1,
+          30
+        ],
+        "segment_rates": [
+          "0.1212",
+          "0.1262",
+          "0.1262"
+        ]
+      }
+    },
+    {
+      "id": "de-2019",
+      "source": "Basis -0.88 + 9 = 8.12%; 30d = 243.60",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "36500.00",
+        "due_date": "2019-05-01",
+        "end_date": "2019-05-31"
+      },
+      "expected": {
+        "interest": "243.60",
+        "fixed_compensation": "40.00",
+        "total_due": "36783.60",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "243.60",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.0812"
+        ]
+      }
+    },
+    {
+      "id": "de-zero-days",
+      "source": "No default period: no interest, no Pauschale",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "9000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-01"
+      },
+      "expected": {
+        "interest": "0.00",
+        "fixed_compensation": "0.00",
+        "total_due": "9000.00",
+        "principal_outstanding": "9000.00",
+        "interest_outstanding": "0.00",
+        "compensation_outstanding": "0.00",
+        "overpayment": "0.00",
+        "segment_days": [],
+        "segment_rates": []
+      }
+    },
+    {
+      "id": "de-act365-override",
+      "source": "act/365 override in leap year: 36600 x 12.62% x 29/365 = 366.98",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "36600.00",
+        "due_date": "2024-02-01",
+        "end_date": "2024-03-01",
+        "day_count": "act/365"
+      },
+      "expected": {
+        "interest": "366.98",
+        "fixed_compensation": "40.00",
+        "total_due": "37006.98",
+        "principal_outstanding": "36600.00",
+        "interest_outstanding": "366.98",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          29
+        ],
+        "segment_rates": [
+          "0.1262"
+        ]
+      }
+    },
+    {
+      "id": "contractual-zero-rate",
+      "source": "Contractual 0%: no interest accrues; fixed compensation still crystallizes (flag default)",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "10000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-05-15",
+        "contractual_rate": "0"
+      },
+      "expected": {
+        "interest": "0.00",
+        "fixed_compensation": "100.00",
+        "total_due": "10100.00",
+        "principal_outstanding": "10000.00",
+        "interest_outstanding": "0.00",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          75
+        ],
+        "segment_rates": [
+          "0"
+        ]
+      }
+    },
+    {
+      "id": "contractual-de-actact-year-split",
+      "source": "Contractual 10% DE act/act: 16d/365 = 160.44 + 15d/366 = 150.00 across year boundary",
+      "input": {
+        "jurisdiction": "de",
+        "principal": "36600.00",
+        "due_date": "2023-12-15",
+        "end_date": "2024-01-15",
+        "contractual_rate": "0.10"
+      },
+      "expected": {
+        "interest": "310.44",
+        "fixed_compensation": "40.00",
+        "total_due": "36950.44",
+        "principal_outstanding": "36600.00",
+        "interest_outstanding": "310.44",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          16,
+          15
+        ],
+        "segment_rates": [
+          "0.10",
+          "0.10"
+        ]
+      }
+    },
+    {
+      "id": "contractual-gov-rounding",
+      "source": "Contractual 12% gov rounding: daily 3.29 x 30 = 98.70",
+      "input": {
+        "jurisdiction": "uk",
+        "principal": "10000.00",
+        "due_date": "2026-03-01",
+        "end_date": "2026-03-31",
+        "contractual_rate": "0.12"
+      },
+      "expected": {
+        "interest": "98.70",
+        "fixed_compensation": "100.00",
+        "total_due": "10198.70",
+        "principal_outstanding": "10000.00",
+        "interest_outstanding": "98.70",
+        "compensation_outstanding": "100.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          30
+        ],
+        "segment_rates": [
+          "0.12"
+        ]
+      }
+    },
+    {
+      "id": "contractual-eu-no-semester-split",
+      "source": "Contractual rate displaces semester reference selection: single segment across 1 Jul",
+      "input": {
+        "jurisdiction": "eu",
+        "principal": "36500.00",
+        "due_date": "2023-06-25",
+        "end_date": "2023-07-05",
+        "contractual_rate": "0.09"
+      },
+      "expected": {
+        "interest": "90.00",
+        "fixed_compensation": "40.00",
+        "total_due": "36630.00",
+        "principal_outstanding": "36500.00",
+        "interest_outstanding": "90.00",
+        "compensation_outstanding": "40.00",
+        "overpayment": "0.00",
+        "segment_days": [
+          10
+        ],
+        "segment_rates": [
+          "0.09"
+        ]
+      }
+    }
+  ]
+}
